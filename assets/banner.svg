@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Decoding Weather Patterns Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1e3a8a"/>
+      <stop offset="80%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="33%" stop-color="#2dd4bf"/>
+      <stop offset="66%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+
+  <!-- Subtle data grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="70" x2="1200" y2="70"/>
+    <line x1="0" y1="140" x2="1200" y2="140"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="200" y1="0" x2="200" y2="280"/>
+    <line x1="400" y1="0" x2="400" y2="280"/>
+    <line x1="600" y1="0" x2="600" y2="280"/>
+    <line x1="800" y1="0" x2="800" y2="280"/>
+    <line x1="1000" y1="0" x2="1000" y2="280"/>
+  </g>
+
+  <!-- Atmospheric trend waves -->
+  <path d="M0,210 C180,160 320,250 540,195 C760,140 940,225 1200,170 L1200,280 L0,280 Z" fill="url(#wave1)"/>
+  <path d="M0,235 C220,195 390,260 640,218 C890,175 1030,240 1200,200 L1200,280 L0,280 Z" fill="url(#wave2)"/>
+
+  <!-- Stylized forecast line + points -->
+  <polyline points="60,208 210,182 360,198 510,155 660,172 810,126 960,148 1110,108" fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="6,6"/>
+  <g fill="#fde047" opacity="0.85">
+    <circle cx="810" cy="126" r="4"/>
+    <circle cx="960" cy="148" r="3.5"/>
+    <circle cx="1110" cy="108" r="4.5"/>
+  </g>
+
+  <!-- Stylized Sun + Cloud icon (right) -->
+  <g transform="translate(970, 56)">
+    <circle cx="92" cy="48" r="36" fill="url(#sun)" opacity="0.95"/>
+    <circle cx="92" cy="48" r="48" fill="none" stroke="#fde047" stroke-opacity="0.22" stroke-width="2"/>
+    <path d="M22,102 C10,102 0,92 0,80 C0,69 8,60 19,59 C23,44 37,33 53,33 C72,33 88,48 89,67 C99,68 107,76 107,86 C107,95 99,102 90,102 Z" fill="#f8fafc" fill-opacity="0.95"/>
+    <!-- Rain droplets -->
+    <g stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round">
+      <line x1="28" y1="112" x2="22" y2="128"/>
+      <line x1="52" y1="114" x2="46" y2="132"/>
+      <line x1="76" y1="112" x2="70" y2="128"/>
+    </g>
+  </g>
+
+  <!-- Accent pill -->
+  <rect x="64" y="54" width="218" height="28" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.25"/>
+  <circle cx="82" cy="68" r="5" fill="#34d399"/>
+  <text x="95" y="73" fill="#e0f2fe" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8">3RD SEMESTER ML CAPSTONE</text>
+
+  <!-- Title -->
+  <text x="64" y="138" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-0.8">Decoding Weather Patterns</text>
+
+  <!-- Subtitle -->
+  <text x="64" y="176" fill="#e0f2fe" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">
+    Forecasting Next-Day Temperatures · Detecting Rain/Drizzle · Discovering Weather Regimes
+  </text>
+
+  <!-- Mini stat pills -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="64" y="202" width="138" height="32" rx="8" fill="#0ea5e9" fill-opacity="0.3" stroke="#38bdf8" stroke-opacity="0.7"/>
+    <text x="133" y="223" text-anchor="middle" fill="#e0f2fe">5,000 NOAA Rows</text>
+
+    <rect x="216" y="202" width="136" height="32" rx="8" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-opacity="0.7"/>
+    <text x="284" y="223" text-anchor="middle" fill="#d1fae5">Test R² = 0.703</text>
+
+    <rect x="366" y="202" width="150" height="32" rx="8" fill="#f59e0b" fill-opacity="0.3" stroke="#fbbf24" stroke-opacity="0.7"/>
+    <text x="441" y="223" text-anchor="middle" fill="#fef3c7">RMSE = 15.71 °F</text>
+
+    <rect x="530" y="202" width="154" height="32" rx="8" fill="#8b5cf6" fill-opacity="0.32" stroke="#c4b5fd" stroke-opacity="0.7"/>
+    <text x="607" y="223" text-anchor="middle" fill="#ede9fe">ROC AUC = 0.867</text>
+
+    <rect x="698" y="202" width="144" height="32" rx="8" fill="#f43f5e" fill-opacity="0.28" stroke="#fda4af" stroke-opacity="0.7"/>
+    <text x="770" y="223" text-anchor="middle" fill="#ffe4e6">PCA = 77.92%</text>
+  </g>
+
+  <!-- Bottom rainbow accent bar -->
+  <rect x="0" y="272" width="1200" height="8" rx="0" fill="url(#accentBar)"/>
+</svg>
