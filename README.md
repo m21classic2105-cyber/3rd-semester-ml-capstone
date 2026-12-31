@@ -30,20 +30,21 @@
 
 ## 🧭 Table of Contents
 
-- [🎯 Problem Statement](#-problem-statement)
+- [🎯 Project Objective & Problem Statement](#-project-objective--problem-statement)
 - [🌦️ Dataset](#%EF%B8%8F-dataset)
 - [🧪 Methodology](#-methodology)
-- [📊 Results](#-results)
+- [📊 Results: Baseline vs. Tuned Models](#-results-baseline-vs-tuned-models)
   - [🔍 Unsupervised Learning](#-unsupervised-learning)
   - [🌡️ Next-Day Temperature Forecasting (Regression)](#%EF%B8%8F-next-day-temperature-forecasting-regression)
   - [🌧️ Rain/Drizzle Detection (Classification)](#%EF%B8%8F-raindrizzle-detection-classification)
 - [⚠️ Key Limitations & Next Steps](#%EF%B8%8F-key-limitations--next-steps)
+- [📝 Published Blog Post](#-published-blog-post)
 - [📁 Repository Structure](#-repository-structure)
-- [▶️ How to Run](#%EF%B8%8F-how-to-run)
+- [▶️ Installation & How to Run](#%EF%B8%8F-installation--how-to-run)
 
 ---
 
-## 🎯 Problem Statement
+## 🎯 Project Objective & Problem Statement
 
 Energy grid operators, utility providers, and meteorological agencies depend on reliable daily weather forecasts to anticipate heating/cooling loads, balance power supply, and catch malfunctioning sensors before bad data disrupts operations. Real-world weather station feeds frequently contain missing values and sentinel error codes (e.g., `999.9`, `9999.9`, `99.99`).
 
@@ -153,7 +154,7 @@ flowchart LR
 
 ---
 
-## 📊 Results
+## 📊 Results: Baseline vs. Tuned Models
 
 ### 🔍 Unsupervised Learning
 
@@ -176,15 +177,17 @@ flowchart LR
 
 ### 🌡️ Next-Day Temperature Forecasting (Regression)
 
-**5-Fold Cross-Validation Leaderboard:**
+**Baseline vs. Tuned Models — 5-Fold Cross-Validation (`3,802` samples × `9` features):**
 
-| Rank | Model Family | Best Hyperparameters | Best CV RMSE (°F) | Relative Error Bar |
-| :---: | :--- | :--- | ---: | :--- |
-| 🥇 | **Random Forest** | `max_depth=10`, `n_estimators=100` | **`16.841`** | `██████████` |
-| 🥈 | Gradient Boosting | `learning_rate=0.05`, `n_estimators=100` | `17.067` | `██████████` |
-| 🥉 | Ridge | `alpha=0.1` | `17.761` | `██████████▌` |
+| Role | Model Family | Best Hyperparameters | 5-Fold CV RMSE (°F) | Change vs. Baseline | Held-Out Test (80/20) |
+| :--- | :--- | :--- | ---: | ---: | :--- |
+| 🥉 **Linear Baseline** | Ridge | `alpha=0.1` | `17.761` | — | — |
+| 🥈 **Tuned Ensemble** | Gradient Boosting | `learning_rate=0.05`, `n_estimators=100` | `17.067` | **`-0.694 °F` (`-3.9%`)** | — |
+| 🥇 **Tuned Winner** | **Random Forest** | `max_depth=10`, `n_estimators=100` | **`16.841`** | **`-0.920 °F` (`-5.2%`)** | **`15.707 °F` RMSE · `0.703` R²** |
 
-**Held-Out 80/20 Evaluation (Optimal Random Forest Pipeline):**
+*Note: Separate untuned default runs of Random Forest or Gradient Boosting were not logged in the notebook; **Ridge** serves as the linear baseline against the `GridSearchCV`-tuned tree ensembles.*
+
+**Held-Out 80/20 Evaluation (Tuned Random Forest Pipeline):**
 
 | Split | RMSE (°F) | R² | Variance Explained |
 | :--- | ---: | ---: | :--- |
@@ -192,13 +195,20 @@ flowchart LR
 | 🟢 **Test** | **`15.707`** | **`0.703`** | `███████░░░` 70.3% |
 
 > [!TIP]
-> The Random Forest model captures **70.3%** of variance in unseen next-day temperatures (`RMSE = 15.707 °F`). The train–test gap (`10.275` vs. `15.707 °F` RMSE; `0.881` vs. `0.703` R²) signals moderate overfitting and clear headroom for regularization and lag features.
+> The tuned Random Forest outperforms the Ridge linear baseline by **`0.920 °F` (`5.2%`)** in CV RMSE and captures **70.3%** of variance on unseen test data (`RMSE = 15.707 °F`). The train–test gap (`10.275` vs. `15.707 °F` RMSE; `0.881` vs. `0.703` R²) signals moderate overfitting and clear headroom for regularization and lag features.
 
 ---
 
 ### 🌧️ Rain/Drizzle Detection (Classification)
 
-Evaluated on the stratified held-out test set (**`1,000` samples:** `844` negative, `156` positive / **`15.6%`** positive rate):
+**Baseline vs. Tuned/Weighted Model — Stratified Test Set (`1,000` samples: `844` negative, `156` positive / `15.6%` positive rate):**
+
+| Model | Accuracy | Rain Precision | Rain Recall | Rain F1 | ROC AUC |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| ⚪ **Naive Majority Baseline** *(always predicts "No Rain")* | `84.4%` | `0.00` | `0.00` | `0.00` | `0.500` |
+| 🟣 **Class-Weighted Random Forest** *(`n_estimators=100`, `balanced`)* | **`88.0%`** | **`0.73`** | **`0.39`** | **`0.51`** | **`0.867`** |
+
+**Full Classification Report (`Class-Weighted Random Forest`):**
 
 | Class / Average | Precision | Recall | F1-Score | Support |
 | :--- | ---: | ---: | ---: | ---: |
@@ -207,11 +217,10 @@ Evaluated on the stratified held-out test set (**`1,000` samples:** `844` negati
 | Macro Avg | 0.82 | 0.68 | 0.72 | 1,000 |
 | Weighted Avg | 0.87 | 0.88 | 0.87 | 1,000 |
 
-- **ROC AUC:** **`0.867`** `█████████░` — strong ranking discrimination between rainy and dry days.
-- **Overall Accuracy:** `0.88` *(inflated by the 84.4% majority class — see note below).*
+- **ROC AUC:** **`0.867`** `█████████░` — **`+0.367`** over random ranking (`0.500`).
 
 > [!IMPORTANT]
-> **Why raw accuracy is misleading here:** With only `15.6%` positive cases, a naive model predicting *"No Rain"* every day still scores **84.4% accuracy** while catching zero rain events. Despite a strong `ROC AUC` (`0.867`) and solid precision (`0.73`), the default probability threshold misses `61%` of actual rain/drizzle days (`recall = 0.39`).
+> **Why raw accuracy is misleading here:** With only `15.6%` positive cases, the naive baseline predicting *"No Rain"* every day still scores **84.4% accuracy** while catching zero rain events. Despite a strong `ROC AUC` (`0.867`) and solid precision (`0.73`), the default probability threshold misses `61%` of actual rain/drizzle days (`recall = 0.39`).
 
 ---
 
@@ -228,25 +237,74 @@ Evaluated on the stratified held-out test set (**`1,000` samples:** `844` negati
 
 ---
 
+## 📝 Published Blog Post
+
+> [!NOTE]
+> **Blog Post Link:** _[Add your published blog post URL here — e.g., Medium, Dev.to, Hashnode, or LinkedIn Article]_  
+> *(Reply with your live blog post URL and this placeholder will be updated directly.)*
+
+---
+
 ## 📁 Repository Structure
 
 ```text
 3rd-semester-ml-capstone/
 ├── assets/
 │   └── banner.svg                     # Custom header banner
-├── README.md                          # Project summary, architecture & results
+├── README.md                          # Project summary, architecture, results & setup
 └── decoding_weather_patterns.ipynb    # Full EDA, cleaning, unsupervised & supervised ML
 ```
 
 ---
 
-## ▶️ How to Run
+## ▶️ Installation & How to Run
 
-1. Launch the notebook directly via the **Open In Colab** badge above.
-2. Authenticate with Google Cloud (`google.colab.auth.authenticate_user()`) and confirm access to `gs://my_ml_decoding_weather_patterns/Dataset/noaa - 5000.csv`, or point `data_path` to a local CSV copy.
-3. Run all cells sequentially.
+### Option A: Google Colab *(Recommended — Zero Local Setup)*
 
-**Core Libraries:** `pandas` · `numpy` · `scikit-learn` · `matplotlib` · `seaborn` · `google-cloud-storage`
+1. Click the **Open In Colab** badge at the top of this README.
+2. Run the authentication and setup cells (`google.colab.auth.authenticate_user()` and `!pip install google-cloud-storage`).
+3. Ensure access to `gs://my_ml_decoding_weather_patterns/Dataset/noaa - 5000.csv` — or upload a local copy of the CSV and update `data_path` in the notebook.
+4. Select **Runtime → Run all** to execute the full pipeline.
+
+### Option B: Local Python / Jupyter Environment
+
+> **Prerequisite:** Python 3.9+ and `git` installed on your machine.
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone.git
+   cd 3rd-semester-ml-capstone
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python3 -m venv .venv
+   # macOS / Linux:
+   source .venv/bin/activate
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   ```
+
+3. **Install dependencies**
+   *(There is no `requirements.txt` in this repo yet — install the required packages directly:)*
+   ```bash
+   pip install pandas numpy scikit-learn matplotlib seaborn google-cloud-storage jupyter
+   ```
+
+4. **Configure the dataset path**
+   - In `decoding_weather_patterns.ipynb`, skip/remove the Colab-only cells (`from google.colab import auth` and `!pip install google-cloud-storage`).
+   - Either authenticate locally with Google Cloud (`gcloud auth application-default login`) or update `data_path` to point to a local copy of `noaa - 5000.csv`:
+     ```python
+     data_path = "./data/noaa - 5000.csv"
+     ```
+
+5. **Launch Jupyter and run the notebook**
+   ```bash
+   jupyter notebook decoding_weather_patterns.ipynb
+   ```
+   Then run cells sequentially (`Kernel → Restart & Run All`).
+
+**Core Libraries:** `pandas` · `numpy` · `scikit-learn` · `matplotlib` · `seaborn` · `google-cloud-storage` · `jupyter`
 
 ---
 
