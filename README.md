@@ -239,9 +239,11 @@ flowchart LR
 
 ## 📝 Published Blog Post
 
-> [!NOTE]
-> **Blog Post Link:** _[Add your published blog post URL here — e.g., Medium, Dev.to, Hashnode, or LinkedIn Article]_  
-> *(Reply with your live blog post URL and this placeholder will be updated directly.)*
+[![Read Blog Post](https://img.shields.io/badge/Read_Full_Blog_Post-Decoding_Weather_Patterns-0284C7?style=for-the-badge&logo=markdown&logoColor=white)](https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone/blob/main/blog.md)
+
+**Direct Link:** https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone/blob/main/blog.md
+
+An accessible, story-driven walkthrough covering real-world motivation, data hygiene discoveries, 5 annotated charts exported from the notebook, everyday analogies, and honest limitations.
 
 ---
 
@@ -250,7 +252,14 @@ flowchart LR
 ```text
 3rd-semester-ml-capstone/
 ├── assets/
-│   └── banner.svg                     # Custom header banner
+│   ├── banner.svg                     # Custom header banner
+│   └── charts/                        # 5 annotated figures exported from the notebook
+│       ├── 01_weather_regimes.png
+│       ├── 02_pca_projection.png
+│       ├── 03_anomaly_detection.png
+│       ├── 04_temperature_forecast_errors.png
+│       └── 05_rain_confusion_roc.png
+├── blog.md                            # Story-driven, beginner-friendly project blog post
 ├── README.md                          # Project summary, architecture, results & setup
 └── decoding_weather_patterns.ipynb    # Full EDA, cleaning, unsupervised & supervised ML
 ```
