@@ -240,8 +240,10 @@ flowchart LR
 ## 📝 Published Blog Post
 
 [![Read Blog Post](https://img.shields.io/badge/Read_Full_Blog_Post-Decoding_Weather_Patterns-0284C7?style=for-the-badge&logo=markdown&logoColor=white)](https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone/blob/main/blog.md)
+[![View LinkedIn Post](https://img.shields.io/badge/View_on_LinkedIn-Read_Post-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/feed/update/urn:li:activity:7544367000563818497/)
 
-**Direct Link:** https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone/blob/main/blog.md
+- **GitHub Blog Post:** https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone/blob/main/blog.md
+- **LinkedIn Post:** https://www.linkedin.com/feed/update/urn:li:activity:7544367000563818497/
 
 An accessible, story-driven walkthrough covering real-world motivation, data hygiene discoveries, 5 annotated charts exported from the notebook, everyday analogies, and honest limitations.
 
@@ -321,5 +323,6 @@ An accessible, story-driven walkthrough covering real-world motivation, data hyg
 
 [![Back to Top](https://img.shields.io/badge/⬆_Back_to_Top-0F172A?style=flat-square)](#-table-of-contents)
 [![Explore Notebook](https://img.shields.io/badge/Explore_Notebook-decoding__weather__patterns.ipynb-0284C7?style=flat-square)](decoding_weather_patterns.ipynb)
+[![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-Michael_Oronsaye-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michael-oronsaye-370593381/)
 
 </div>

@@ -1,6 +1,6 @@
 # Decoding Weather Patterns: What 5,000 Messy Weather Station Records Taught Me About Real-World Machine Learning
 
-*By m21classic2105-cyber · 3rd-Semester ML Capstone · [View Notebook on GitHub](https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone)*
+*By [Michael Oronsaye](https://www.linkedin.com/in/michael-oronsaye-370593381/) · 3rd-Semester ML Capstone · [View Notebook on GitHub](https://github.com/m21classic2105-cyber/3rd-semester-ml-capstone) · [LinkedIn Post](https://www.linkedin.com/feed/update/urn:li:activity:7544367000563818497/)*
 
 ---
 
